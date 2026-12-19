@@ -3,9 +3,9 @@ import { stripTypeScriptTypes } from "node:module";
 import { article } from "./page.mjs";
 function documentFor(de) {
   const base = de ? "../" : "./";
-  return `<!doctype html><html lang="${de ? "de" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parallax · Nikola Topalov</title><link href="${base}styles.css" rel="stylesheet"><style>body{width:min(92%,1200px);margin:2rem auto;font:1rem/1.5 system-ui,sans-serif;color:#13162b}nav{display:flex;justify-content:space-between}nav a{color:inherit}</style></head>
+  return `<!doctype html><html lang="${de ? "de" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parallax · Nikola Topalov</title><link href="${base}styles.css" rel="stylesheet"><style>body{width:min(92%,1200px);margin:2rem auto;font:1rem/1.5 system-ui,sans-serif;color:#13162b;background:#faf9fc}nav{display:flex;justify-content:space-between}nav a{color:inherit}</style></head>
 <body><nav><strong>Nikola Topalov</strong><a id="px-language" href="${de ? "../" : "de/"}" lang="${de ? "en" : "de"}">${de ? "English" : "Deutsch"}</a></nav>
-<main>${article(de).replace('src="parallax.svg"', 'src="' + base + 'parallax.svg"')}</main><script type="module" src="${base}explore.js"></script></body></html>`;
+<main class="px-main">${article(de).replace('src="parallax.svg"', 'src="' + base + 'parallax.svg"')}</main><script type="module" src="${base}explore.js"></script></body></html>`;
 }
 export async function assets() {
   const files = new Map([

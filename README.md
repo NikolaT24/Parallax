@@ -40,10 +40,10 @@ Open [the English lab](http://127.0.0.1:4173/) or [the German lab](http://127.0.
 
 The writer pauses between updating east and replicating to west. A single client records calls and replies using an event counter. No comparison of machine clocks is needed. The [first cluster run](https://github.com/NikolaT24/Parallax/actions/runs/50446168020/job/155653628052) reproduced these results.
 
-| Policy | A | B | Valid orders | Minimum reversed pairs |
-| --- | ---: | ---: | --- | ---: |
-| Read each replica locally | 1 | 0 | None | 1 |
-| Forward the second read to the primary | 1 | 1 | W → A → B | 0 |
+| Policy                                 |   A |   B | Valid orders | Minimum reversed pairs |
+| -------------------------------------- | --: | --: | ------------ | ---------------------: |
+| Read each replica locally              |   1 |   0 | None         |                      1 |
+| Forward the second read to the primary |   1 |   1 | W → A → B    |                      0 |
 
 Run `npm run cluster` on a Linux development host with Docker, kind, kubectl, tar and Bash. The [cluster runner](lab/) creates a disposable cluster, checks both pods for restarts, collects the two histories and cleans up. [GitHub Actions](.github/workflows/ci.yml) runs the tests, builds the demo and repeats the experiment. One successful trace does not establish that the policy works for every failure or schedule.
 

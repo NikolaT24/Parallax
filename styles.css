@@ -1,3 +1,16 @@
+.px-main {
+  background: #faf9fc;
+  color: #242337;
+  color-scheme: light;
+  overflow-wrap: anywhere;
+  padding-bottom: 3rem;
+}
+.px-main .next-work a {
+  color: #543c97;
+}
+.px-main .next-work .muted {
+  color: #514d61;
+}
 .px {
   --ink: #13162b;
   --cool: #99f5ea;
@@ -99,6 +112,7 @@
   outline-offset: 4px;
 }
 .px-lab {
+  color-scheme: dark;
   background: linear-gradient(145deg, #191d38, #0d1225 74%);
   padding: clamp(1.15rem, 3vw, 2.75rem);
   border-radius: 1rem;
@@ -326,7 +340,7 @@
   border: 0;
   padding: 0.6rem 1rem;
 }
-.px-review button:focus-visible {
+.px-review :is(button, input, textarea):focus-visible {
   outline-color: var(--ink);
 }
 .px #px-diagnosis {
