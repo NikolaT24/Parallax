@@ -14,6 +14,9 @@ jobs:
         with:
           node-version: '24'
       - run: npm test
+      - run: npm run build
+      - name: Validate generated browser modules
+        run: for file in dist/*.js; do node --check "$file"; done
       - name: Replay a stale replica over HTTP
         run: node lab/driver.mjs
       - name: Build the cluster runner

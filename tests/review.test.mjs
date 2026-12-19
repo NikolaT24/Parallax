@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
+import incident from "../examples/incident.json" with { type: "json" };
 
 function run(args, input = "") {
   const result = spawnSync(process.execPath, ["review.mjs", ...args], {
@@ -28,14 +29,7 @@ test("the prompt includes the complete synthetic history and no answer key", () 
   assert.equal(status, 0);
   assert.match(stdout, /X.end <= Y.start/);
   assert.doesNotMatch(stdout, /"relaxed"|"cost"|"legal"/);
-  assert.deepEqual(JSON.parse(stdout.trim().split("\n").at(-1)), {
-    initial: 0,
-    ops: [
-      { id: "W", kind: "write", value: 1, start: 0, end: 5 },
-      { id: "A", kind: "read", value: 1, start: 1, end: 2 },
-      { id: "B", kind: "read", value: 0, start: 3, end: 4 },
-    ],
-  });
+  assert.deepEqual(JSON.parse(stdout.trim().split("\n").at(-1)), incident);
 });
 
 test("a plausible value-only order violates the incident timeline", () => {

@@ -53,10 +53,7 @@ async function proposal() {
     throw new TypeError();
   // IDs never contain spaces or escapes. Exact shape rejects duplicate keys
   // as well as extraneous fields that a permissive parser might ignore.
-  if (
-    text.replace(/[ \t\r\n]/g, "") !== JSON.stringify({ order }) ||
-    order === undefined
-  )
+  if (text.replace(/[ \t\r\n]/g, "") !== JSON.stringify({ order }))
     throw new TypeError();
   return order;
 }
