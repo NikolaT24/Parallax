@@ -26,7 +26,7 @@ async function listen(t, options) {
   const { port } = api.address();
   const send = (
     body = payload,
-    { path = "/v1/check", method = "POST", headers = {} } = {},
+    { path = "/v1/check", method = "POST", headers = {}, signal } = {},
   ) =>
     new Promise((resolve, reject) => {
       const req = request(
@@ -35,6 +35,7 @@ async function listen(t, options) {
           port,
           path,
           method,
+          signal,
           agent: false,
           headers: { "Content-Type": "application/json", ...headers },
         },
@@ -251,6 +252,49 @@ test("a full scheduler rejects excess work while health and accepted work surviv
   assert.equal((await first).status, 200);
   await stopped;
 });
+
+test(
+  "disconnecting after admission keeps the slot until the check finishes",
+  { timeout: 5000 },
+  async (t) => {
+    const started = Promise.withResolvers();
+    const finish = Promise.withResolvers();
+    let calls = 0;
+    const { api, send, health } = await listen(t, {
+      capacity: 1,
+      run(job) {
+        calls++;
+        if (calls > 1) return evaluate(job);
+        started.resolve();
+        return finish.promise;
+      },
+    });
+    const disconnected = new Promise((resolve) => {
+      api.once("request", (_req, res) => res.once("close", resolve));
+    });
+    const client = new AbortController();
+    const first = send(payload, { signal: client.signal });
+    try {
+      await Promise.race([
+        started.promise,
+        first.then(() => assert.fail("Job was never admitted")),
+      ]);
+      client.abort();
+      await assert.rejects(first, { code: "ABORT_ERR" });
+      // Wait until the server has seen the disconnect before probing capacity.
+      await disconnected;
+      assert.equal((await health()).status, 200);
+      const busy = await send();
+      assert.equal(busy.status, 503);
+      assert.deepEqual(busy.body, { error: "busy" });
+      assert.equal(calls, 1);
+    } finally {
+      finish.resolve(evaluate(JSON.parse(payload)));
+    }
+    assert.equal((await send()).status, 200);
+    assert.equal(calls, 2);
+  },
+);
 
 test("failed workers release their slot and error details stay local", async (t) => {
   let n = 0;
