@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { setTimeout as delay } from "node:timers/promises";
+import localTrace from "../examples/incident.json" with { type: "json" };
+import primaryTrace from "../examples/primary.json" with { type: "json" };
 import { trial, withLocalPair } from "./driver.mjs";
 import { exchange, replica } from "./server.mjs";
 
@@ -27,14 +29,8 @@ test("the same observed invocation order changes verdict with the route", async 
       trial(hosts, "local"),
       trial(hosts, "primary"),
     ]);
-    const timing = ({ trace }) =>
-      trace.ops.map(({ id, start, end }) => [id, start, end]);
-    assert.deepEqual(timing(local), [
-      ["W", 0, 5],
-      ["A", 1, 2],
-      ["B", 3, 4],
-    ]);
-    assert.deepEqual(timing(primary), timing(local));
+    assert.deepEqual(local.trace, localTrace);
+    assert.deepEqual(primary.trace, primaryTrace);
     assert.deepEqual(local.analysis.relaxed, [["A", "B"]]);
     assert.deepEqual(primary.analysis.order, ["W", "A", "B"]);
     assert.equal((await exchange(hosts.west, path)).value, 1);
