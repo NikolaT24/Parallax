@@ -1,5 +1,7 @@
 # Parallax
 
+[![Parallax checker and replica replay](https://github.com/NikolaT24/Parallax/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/NikolaT24/Parallax/actions/workflows/ci.yml)
+
 **A telescope publishes a new image. A sees a star. B asks later and gets the old sky. Could one atomic register produce both replies?**
 
 [Replay the incident](https://nikolatopalov.com/work/parallax/#experiment) · [Deutsch](https://nikolatopalov.com/de/work/parallax/#experiment) · [Kubernetes traces](#same-recorder-different-routing) · [HTTP API](docs/API.md) · [AI review](docs/review.md)
