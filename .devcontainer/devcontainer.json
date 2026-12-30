@@ -1,0 +1,14 @@
+{
+  "name": "Parallax · Register replay",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "postCreateCommand": ["npm", "test"],
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": { "label": "Parallax", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md", "examples/incident.json", "examples/primary.json", "src/checker.ts"]
+    }
+  }
+}

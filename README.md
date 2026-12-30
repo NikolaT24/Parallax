@@ -20,7 +20,9 @@ The image starts at 0. The only write W publishes 1. A reads 1, so W must take e
 
 ## Reproduce the incident
 
-Node.js 24.3 or later. No package installation, credentials or cloud account required.
+[Open the two traces in Codespaces](https://codespaces.new/NikolaT24/Parallax). Setup runs the tests with Node.js 24. Run `npm run replay` to compare local reads with primary routing over loopback HTTP. For the interactive timeline, run `npm start` and open port **4173** from the **Ports** tab. Both experiments work without a Kubernetes cluster.
+
+On your own machine, use Node.js 24.3 or later. No package installation, credentials or cloud account required.
 
 ```sh
 npm test
